@@ -1,22 +1,121 @@
 /* ==========================================================================
-   1. CSS DEĞİŞKENLERİ (Tasarım Sistemi)
+   1. CSS DEĞİŞKENLERİ (Varsayılan Açık Tema & Tasarım Sistemi)
    ========================================================================== */
 :root {
+    --heading-color: #111827;
+    --subtitle-color: #374151;
     --text-main: #1f2937;
     --text-muted: #6b7280;
+    --footer-color: #4b5563;
+
     --primary-color: #6366f1; /* İndigo */
     --primary-hover: #4f46e5;
-    --error-color: #ef4444;
+    --primary-rgb: 99, 102, 241;
+
+    --audio-accent: #ec4899; /* Pembe / Müzik Vurgusu */
+    --audio-accent-hover: #db2777;
+
+    --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    --dark-overlay-opacity: 0;
+
     --glass-bg: rgba(255, 255, 255, 0.85);
     --glass-border: rgba(255, 255, 255, 0.35);
+    --panel-bg: rgba(255, 255, 255, 0.94);
+    --box-bg: rgba(255, 255, 255, 0.45);
+    --box-border: #9ca3af;
+    --control-bg: rgba(17, 24, 39, 0.06);
+
+    --blur-amount: 12px;
     --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.1);
     --radius-lg: 24px;
-    --radius-md: 12px;
+    --radius-md: 14px;
     --transition-speed: 0.3s;
 }
 
 /* ==========================================================================
-   2. TEMEL SIFIRLAMA VE YAPI (Reset & Base)
+   2. ÖZELLEŞTİRME DURUMLARI (Koyu Mod, Renkler, Arka Planlar, Kart Stili)
+   ========================================================================== */
+
+/* Koyu Mod */
+body:has(#mode-dark:checked) {
+    --heading-color: #f9fafb;
+    --subtitle-color: #d1d5db;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    --footer-color: #d1d5db;
+
+    --dark-overlay-opacity: 0.62;
+    --glass-bg: rgba(17, 24, 39, 0.78);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --panel-bg: rgba(17, 24, 39, 0.95);
+    --box-bg: rgba(31, 41, 55, 0.55);
+    --box-border: #4b5563;
+    --control-bg: rgba(255, 255, 255, 0.08);
+    --shadow-soft: 0 12px 36px rgba(0, 0, 0, 0.45);
+}
+
+/* Vurgu Renkleri */
+body:has(#accent-emerald:checked) {
+    --primary-color: #10b981;
+    --primary-hover: #059669;
+    --primary-rgb: 16, 185, 129;
+}
+
+body:has(#accent-rose:checked) {
+    --primary-color: #f43f5e;
+    --primary-hover: #e11d48;
+    --primary-rgb: 244, 63, 94;
+}
+
+body:has(#accent-amber:checked) {
+    --primary-color: #f59e0b;
+    --primary-hover: #d97706;
+    --primary-rgb: 245, 158, 11;
+}
+
+body:has(#accent-cyan:checked) {
+    --primary-color: #06b6d4;
+    --primary-hover: #0891b2;
+    --primary-rgb: 6, 182, 212;
+}
+
+/* Arka Plan Renk Paletleri */
+body:has(#bg-ocean:checked) {
+    --bg-gradient: linear-gradient(-45deg, #4facfe, #00f2fe, #43e97b, #38f9d7);
+}
+
+body:has(#bg-aurora:checked) {
+    --bg-gradient: linear-gradient(-45deg, #a18cd1, #fbc2eb, #8fd3f4, #84fab0);
+}
+
+body:has(#bg-sunset:checked) {
+    --bg-gradient: linear-gradient(-45deg, #f6d365, #fda085, #ff9a9e, #fecfef);
+}
+
+body:has(#bg-midnight:checked) {
+    --bg-gradient: linear-gradient(-45deg, #1e1b4b, #312e81, #4c1d95, #0f172a);
+    --heading-color: #f9fafb;
+    --subtitle-color: #e5e7eb;
+    --footer-color: #d1d5db;
+}
+
+/* Kart Yüzeyi Seçenekleri */
+body:has(#style-frosted:checked) {
+    --blur-amount: 24px;
+    --glass-bg: rgba(255, 255, 255, 0.94);
+}
+
+body:has(#mode-dark:checked):has(#style-frosted:checked) {
+    --glass-bg: rgba(17, 24, 39, 0.92);
+}
+
+body:has(#style-sharp:checked) {
+    --radius-lg: 8px;
+    --radius-md: 6px;
+}
+
+/* ==========================================================================
+   3. TEMEL SIFIRLAMA VE YAPI (Mevcut Arka Plan Animasyonu Korundu)
    ========================================================================== */
 *,
 *::before,
@@ -33,14 +132,32 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    position: relative;
 
-    /* Dinamik ve Renkli Arka Plan Animasyonu */
-    background: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
+    /* Mevcut Dinamik ve Renkli Arka Plan Animasyonu */
+    background: var(--bg-gradient);
     background-size: 400% 400%;
     animation: gradientBG 15s ease infinite;
+    transition: color var(--transition-speed);
 }
 
-/* Arka plan renk geçişi animasyonu */
+/* Koyu Mod seçildiğinde arka plan animasyonunun üzerine yumuşak karartma katmanı */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 15, 30, 1);
+    opacity: var(--dark-overlay-opacity);
+    pointer-events: none;
+    z-index: 0;
+    transition: opacity var(--transition-speed) ease;
+}
+
+body > * {
+    position: relative;
+    z-index: 1;
+}
+
 @keyframes gradientBG {
     0% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
@@ -49,117 +166,415 @@ body {
 
 .container {
     width: 100%;
-    max-width: 1000px;
+    max-width: 960px;
     margin: 0 auto;
     padding: 0 20px;
 }
 
 .main-content {
     flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
     padding-bottom: 2rem;
 }
 
 /* ==========================================================================
-   3. TİPOGRAFİ VE BAŞLIKLAR
+   4. SAĞ ÜST ÖZELLEŞTİRME ARAÇ ÇUBUĞU VE PANELİ
+   ========================================================================== */
+.theme-toolbar {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.toolbar-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.mode-quick-switch {
+    display: inline-flex;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 4px;
+    box-shadow: var(--shadow-soft);
+}
+
+.quick-mode-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background var(--transition-speed), transform 0.2s;
+    user-select: none;
+}
+
+body:has(#mode-light:checked) .quick-mode-btn.light-opt,
+body:has(#mode-dark:checked) .quick-mode-btn.dark-opt {
+    background: var(--primary-color);
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.45);
+}
+
+.customizer-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 50px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: var(--shadow-soft);
+    transition: all var(--transition-speed);
+    user-select: none;
+}
+
+.customizer-trigger:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-color);
+}
+
+/* Açılır Panel */
+.customizer-panel {
+    margin-top: 0.75rem;
+    width: 295px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 1.25rem;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    text-align: left;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px) scale(0.98);
+    transition: all 0.25s ease;
+}
+
+body:has(#customizer-toggle:checked) .customizer-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.panel-header h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-main);
+}
+
+.panel-close {
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.panel-close:hover {
+    background: var(--control-bg);
+    color: var(--text-main);
+}
+
+.control-group {
+    margin-bottom: 1.1rem;
+}
+
+.control-group:last-child {
+    margin-bottom: 0;
+}
+
+.control-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+/* Segmented Buttons (Mod & Kart Stili) */
+.segmented-control {
+    display: flex;
+    background: var(--control-bg);
+    padding: 4px;
+    border-radius: 10px;
+    gap: 4px;
+}
+
+.seg-btn {
+    flex: 1;
+    text-align: center;
+    padding: 0.42rem 0.5rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+}
+
+body:has(#mode-light:checked) .seg-light,
+body:has(#mode-dark:checked) .seg-dark,
+body:has(#style-glass:checked) .seg-glass,
+body:has(#style-frosted:checked) .seg-frosted,
+body:has(#style-sharp:checked) .seg-sharp {
+    background: var(--primary-color);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.35);
+}
+
+/* Vurgu Rengi Daireleri */
+.color-swatches {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.swatch {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.swatch:hover {
+    transform: scale(1.1);
+}
+
+.swatch-indigo { background: #6366f1; }
+.swatch-emerald { background: #10b981; }
+.swatch-rose { background: #f43f5e; }
+.swatch-amber { background: #f59e0b; }
+.swatch-cyan { background: #06b6d4; }
+
+body:has(#accent-indigo:checked) .swatch-indigo,
+body:has(#accent-emerald:checked) .swatch-emerald,
+body:has(#accent-rose:checked) .swatch-rose,
+body:has(#accent-amber:checked) .swatch-amber,
+body:has(#accent-cyan:checked) .swatch-cyan {
+    border-color: #ffffff;
+    box-shadow: 0 0 0 2px var(--primary-color);
+    transform: scale(1.08);
+}
+
+/* Arka Plan Teması Seçenekleri */
+.bg-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+.bg-chip {
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.4rem 0.75rem;
+    border-radius: 50px;
+    cursor: pointer;
+    color: #111827;
+    border: 2px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+    user-select: none;
+}
+
+.bg-chip:hover {
+    transform: translateY(-1px);
+}
+
+.bg-chip-pastel { background: linear-gradient(135deg, #ff9a9e, #a1c4fd); }
+.bg-chip-ocean { background: linear-gradient(135deg, #4facfe, #43e97b); }
+.bg-chip-aurora { background: linear-gradient(135deg, #a18cd1, #84fab0); }
+.bg-chip-sunset { background: linear-gradient(135deg, #f6d365, #ff9a9e); }
+.bg-chip-midnight {
+    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+    color: #ffffff;
+}
+
+body:has(#bg-pastel:checked) .bg-chip-pastel,
+body:has(#bg-ocean:checked) .bg-chip-ocean,
+body:has(#bg-aurora:checked) .bg-chip-aurora,
+body:has(#bg-sunset:checked) .bg-chip-sunset,
+body:has(#bg-midnight:checked) .bg-chip-midnight {
+    border-color: var(--primary-color);
+    box-shadow: 0 3px 10px rgba(var(--primary-rgb), 0.35);
+}
+
+/* ==========================================================================
+   5. BAŞLIK VE LOGO
    ========================================================================== */
 .site-header {
     text-align: center;
-    padding: 3rem 0 2rem;
+    padding: 4.25rem 0 2rem;
 }
 
 .logo {
     font-size: 3rem;
     font-weight: 700;
     letter-spacing: -1px;
-    color: #111827;
+    color: var(--heading-color);
+    transition: color var(--transition-speed);
 }
 
 .logo span {
     color: var(--primary-color);
+    transition: color var(--transition-speed);
 }
 
 .subtitle {
-    color: #374151;
+    color: var(--subtitle-color);
     font-size: 1.1rem;
     margin-top: 0.5rem;
+    transition: color var(--transition-speed);
 }
 
 /* ==========================================================================
-   4. KARTLAR VE CAM EFEKTİ (Glassmorphism)
+   6. KARTLAR VE CAM EFEKTİ (Glassmorphism)
    ========================================================================== */
 .card {
     background: var(--glass-bg);
-    backdrop-filter: blur(12px); /* Arkadaki rengi buzlu cam gibi bulanıklaştırır */
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(var(--blur-amount));
+    -webkit-backdrop-filter: blur(var(--blur-amount));
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-soft);
-    padding: 3rem 2rem;
+    padding: 2.25rem 2rem;
     text-align: center;
-    transition: transform var(--transition-speed);
+    transition: background var(--transition-speed),
+                border-radius var(--transition-speed),
+                border-color var(--transition-speed),
+                box-shadow var(--transition-speed);
+}
+
+.card:hover {
+    box-shadow: 0 12px 36px rgba(31, 38, 135, 0.16);
+}
+
+.section-tag {
+    display: inline-block;
+    background: rgba(var(--primary-rgb), 0.14);
+    color: var(--primary-color);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+    transition: background var(--transition-speed), color var(--transition-speed);
+}
+
+.section-tag.audio-tag {
+    background: rgba(236, 72, 153, 0.14);
+    color: var(--audio-accent);
 }
 
 /* ==========================================================================
-   5. SÜRÜKLE-BIRAK ALANI (Upload Area)
+   7. SÜRÜKLE-BIRAK ALANLARI (Görsel & Ses - İkon Animasyonu Korundu)
    ========================================================================== */
 .upload-box {
-    border: 2px dashed #9ca3af;
+    border: 2px dashed var(--box-border);
     border-radius: var(--radius-md);
-    padding: 3rem 1.5rem;
+    padding: 2.75rem 1.5rem;
     transition: all var(--transition-speed) ease;
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: var(--box-bg);
 }
 
-/* JS ile eklenecek 'dragover' class'ı için stil */
-.upload-box.dragover {
+.upload-box:hover {
     border-color: var(--primary-color);
-    background-color: rgba(99, 102, 241, 0.1);
-    transform: scale(1.02);
+    background-color: rgba(var(--primary-rgb), 0.06);
 }
 
-/* Hatalı dosya türü veya boyut aşımında JS ile eklenebilecek stil */
-.upload-box.error {
-    border-color: var(--error-color);
-    background-color: rgba(239, 68, 68, 0.08);
+.upload-box.audio-box:hover {
+    border-color: var(--audio-accent);
+    background-color: rgba(236, 72, 153, 0.06);
 }
 
+/* Mevcut İkon Zıplama Animasyonu */
 .upload-icon {
-    font-size: 4rem;
+    font-size: 3.75rem;
     margin-bottom: 1rem;
     line-height: 1;
-    animation: bounce 2s infinite ease-in-out;
+    animation: bounce 2.2s infinite ease-in-out;
 }
 
 @keyframes bounce {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-10px); }
+    50% { transform: translateY(-8px); }
 }
 
 .upload-box h2 {
     font-size: 1.5rem;
     margin-bottom: 0.5rem;
+    color: var(--heading-color);
+    transition: color var(--transition-speed);
 }
 
 .upload-box > p:not(.file-info) {
     color: var(--text-muted);
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.audio-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .file-info {
     font-size: 0.85rem;
     color: var(--text-muted);
     max-width: 560px;
-    margin: 1.25rem auto 0;
+    margin: 1.35rem auto 0;
     line-height: 1.5;
 }
 
 /* ==========================================================================
-   6. BUTONLAR
+   8. BUTONLAR
    ========================================================================== */
 .btn-primary,
-.btn-secondary {
-    display: inline-block;
-    padding: 0.75rem 1.75rem;
+.btn-mic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.8rem 1.75rem;
     border-radius: 50px;
     font-family: inherit;
     font-weight: 500;
@@ -173,125 +588,57 @@ body {
 .btn-primary {
     background-color: var(--primary-color);
     color: #ffffff;
-    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.38);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+    box-shadow: 0 6px 20px rgba(var(--primary-rgb), 0.55);
 }
 
-.btn-secondary {
-    background-color: #f3f4f6;
-    color: var(--text-main);
+.btn-mic {
+    background-color: var(--audio-accent);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(236, 72, 153, 0.35);
 }
 
-.btn-secondary:hover {
-    background-color: #e5e7eb;
-    transform: translateY(-1px);
+.btn-mic:hover {
+    background-color: var(--audio-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.5);
 }
 
 .btn-primary:focus-visible,
-.btn-secondary:focus-visible {
+.btn-mic:focus-visible {
     outline: 3px solid var(--primary-color);
     outline-offset: 3px;
 }
 
 /* ==========================================================================
-   7. İŞLENİYOR / ANALİZ ALANI (Processing)
+   9. ALT BİLGİ VE MOBİL UYUMLULUK
    ========================================================================== */
-#lottie-scanner {
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 1rem;
-}
-
-.processing-detail {
-    color: var(--text-muted);
-    margin-top: 0.5rem;
-}
-
-/* ==========================================================================
-   8. SONUÇLAR (Results Grid)
-   ========================================================================== */
-.results-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border);
-    padding: 1rem 2rem;
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-soft);
-}
-
-.results-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.5rem;
-}
-
-.result-card {
-    background: #ffffff;
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-    position: relative;
-    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
-}
-
-.result-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
-}
-
-.result-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    display: block;
-}
-
-.badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    background: rgba(16, 185, 129, 0.9); /* Yeşil Başarı Rengi */
-    color: #ffffff;
-    padding: 0.25rem 0.75rem;
-    border-radius: 50px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    backdrop-filter: blur(4px);
-    -webkit-backdrop-filter: blur(4px);
-}
-
-/* ==========================================================================
-   9. YARDIMCI SINIFLAR VE ALT BİLGİ (Utilities & Footer)
-   ========================================================================== */
-.hidden {
-    display: none !important;
-}
-
 .site-footer {
     margin-top: auto;
     text-align: center;
     padding: 2rem 0;
-    color: #4b5563;
+    color: var(--footer-color);
     font-size: 0.9rem;
+    transition: color var(--transition-speed);
 }
 
-/* ==========================================================================
-   10. MOBİL UYUMLULUK (Responsive)
-   ========================================================================== */
 @media (max-width: 600px) {
+    .theme-toolbar {
+        top: 12px;
+        right: 12px;
+    }
+
+    .customizer-panel {
+        width: calc(100vw - 24px);
+    }
+
     .site-header {
-        padding: 2rem 0 1.5rem;
+        padding: 4.5rem 0 1.5rem;
     }
 
     .logo {
@@ -299,16 +646,23 @@ body {
     }
 
     .card {
-        padding: 1.75rem 1.25rem;
+        padding: 1.5rem 1.25rem;
     }
 
     .upload-box {
         padding: 2rem 1rem;
     }
 
-    .results-header {
+    .upload-box h2 {
+        font-size: 1.25rem;
+    }
+
+    .audio-actions {
         flex-direction: column;
-        text-align: center;
-        padding: 1.25rem;
+    }
+
+    .btn-primary,
+    .btn-mic {
+        width: 100%;
     }
 }
