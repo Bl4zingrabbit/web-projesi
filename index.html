@@ -3,76 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Görsel Keşif | Akıllı Nesne ve Hash Araması</title>
-    <meta name="description" content="Görsellerinizi yükleyin, içindeki nesneleri saniyeler içinde analiz edip kütüphanemizdeki en iyi eşleşmeleri bulalım.">
+    <title>Akıllı Keşif | Görsel ve Ses Araması</title>
+    <meta name="description" content="Görsel veya ses yükleyin, yapay zeka saniyeler içinde en benzer eşleşmeleri bulsun.">
     
-    <!-- Modern bir tipografi için Google Fonts (Inter) -->
+    <!-- Google Fonts (Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
-    <!-- Ana Stil Dosyamız -->
-    <link rel="stylesheet" href="assets/css/style.css">
+    <!-- Ana Stil Dosyası -->
+    <link rel="stylesheet" href="asset/css/style.css">
 </head>
 <body>
 
     <!-- Üst Kısım: Logo ve Başlık -->
     <header class="site-header">
         <div class="container">
-            <h1 class="logo">Görsel<span>Keşif</span></h1>
-            <p class="subtitle">Görseli bırakın, yapay zeka eşleşmeleri bulsun.</p>
+            <h1 class="logo">Akıllı<span>Keşif</span></h1>
+            <p class="subtitle">Görseli bırakın veya sesi dinletin, yapay zeka en benzer eşleşmeleri bulsun.</p>
         </div>
     </header>
 
     <!-- Ana İçerik Alanı -->
     <main class="main-content container">
 
-        <!-- 1. Adım: Sürükle & Bırak Yükleme Alanı -->
-        <section id="upload-section" class="card upload-area" aria-label="Görsel Yükleme Alanı">
-            <div class="upload-box" id="drop-zone">
+        <!-- 1. Alan (Üst): Görsel Yükleme Alanı -->
+        <section id="image-upload-section" class="card upload-area" aria-label="Görsel Yükleme Alanı">
+            <div class="section-tag">Görsel Arama</div>
+            <div class="upload-box" id="image-drop-zone">
                 <div class="upload-icon">📸</div>
                 <h2>Görseli Buraya Sürükleyin</h2>
                 <p>veya</p>
-                <!-- Erişilebilirlik için label kullanımı -->
-                <label for="file-input" class="btn-primary">Dosya Seç</label>
+                <label for="image-input" class="btn-primary">Görsel Seç</label>
                 <input
                     type="file"
-                    id="file-input"
+                    id="image-input"
                     accept="image/*,.heic,.heif,.avif,.webp,.svg,.bmp,.tiff,.tif,.ico,.jfif,.gif,.raw,.cr2,.nef,.arw,.dng,.psd"
                     hidden
                 >
-                <p class="file-info">Tüm görsel formatları desteklenir (JPG, PNG, WEBP, GIF, AVIF, HEIC, SVG, BMP, TIFF, RAW, PSD vb. - Max: 5MB)</p>
+                <p class="file-info">Tüm görsel formatları desteklenir (JPG, PNG, WEBP, GIF, AVIF, HEIC, SVG, BMP, TIFF, RAW, PSD vb.)</p>
             </div>
         </section>
 
-        <!-- 2. Adım: Yükleme ve Analiz Animasyonu (Başlangıçta Gizli) -->
-        <section id="processing-section" class="card hidden" aria-live="polite">
-            <div class="processing-content">
-                <!-- Lottie animasyonu buraya yüklenecek -->
-                <div id="lottie-scanner"></div>
-                <h3 id="processing-text">Görsel Analiz Ediliyor...</h3>
-                <p class="processing-detail">Nesneler tespit ediliyor ve Hash karşılaştırması yapılıyor.</p>
-            </div>
-        </section>
-
-        <!-- 3. Adım: Sonuçların Gösterildiği Alan (Başlangıçta Gizli) -->
-        <section id="results-section" class="hidden" aria-label="Arama Sonuçları">
-            <div class="results-header">
-                <h2>Eşleşen Görseller</h2>
-                <button id="btn-reset" class="btn-secondary">Yeni Arama Yap</button>
-            </div>
-            
-            <!-- Sonuçların JS ile basılacağı Grid Alanı -->
-            <div class="results-grid" id="results-grid">
-                <!-- Örnek Sonuç Kartı İskeleti (JS ile dinamik üretilecek) -->
-                <!--
-                <figure class="result-card">
-                    <img src="path/to/image.jpg" alt="Bulunan Görsel" loading="lazy">
-                    <figcaption>
-                        <span class="badge">98% Eşleşme</span>
-                    </figcaption>
-                </figure>
-                -->
+        <!-- 2. Alan (Alt): Ses / Müzik Bulma Alanı -->
+        <section id="audio-upload-section" class="card upload-area" aria-label="Ses ve Müzik Arama Alanı">
+            <div class="section-tag audio-tag">Ses &amp; Müzik Arama</div>
+            <div class="upload-box audio-box" id="audio-drop-zone">
+                <div class="upload-icon">🎧</div>
+                <h2>Sesi Buraya Sürükleyin veya Dinletin</h2>
+                <p>Bir ses dosyası yükleyin ya da mikrofonu açarak internetteki en benzer müziği bulun</p>
+                <div class="audio-actions">
+                    <label for="audio-input" class="btn-primary">Ses Dosyası Seç</label>
+                    <input
+                        type="file"
+                        id="audio-input"
+                        accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac,.aac,.webm,.wma,.amr,.opus"
+                        hidden
+                    >
+                    <button type="button" id="btn-record" class="btn-mic">🎙️ Mikrofonla Dinle</button>
+                </div>
+                <p class="file-info">Tüm ses formatları desteklenir (MP3, WAV, M4A, OGG, FLAC, AAC vb.)</p>
             </div>
         </section>
 
@@ -81,14 +71,9 @@
     <!-- Alt Bilgi -->
     <footer class="site-footer">
         <div class="container">
-            <p>&copy; 2026 Görsel Keşif Sistemi. Tüm hakları saklıdır.</p>
+            <p>&copy; 2026 Akıllı Keşif Sistemi. Tüm hakları saklıdır.</p>
         </div>
     </footer>
 
-    <!-- Animasyonlar için Lottie kütüphanesi -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
-    
-    <!-- İş mantığı dosyamız -->
-    <script src="assets/js/app.js"></script>
 </body>
 </html>
