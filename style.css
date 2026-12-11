@@ -18,9 +18,10 @@
     --bg-gradient: linear-gradient(-45deg, #ff9a9e, #fecfef, #a1c4fd, #c2e9fb);
     --dark-overlay-opacity: 0;
 
+    --banner-bg: rgba(255, 255, 255, 0.78);
     --glass-bg: rgba(255, 255, 255, 0.85);
-    --glass-border: rgba(255, 255, 255, 0.35);
-    --panel-bg: rgba(255, 255, 255, 0.94);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --panel-bg: rgba(255, 255, 255, 0.96);
     --box-bg: rgba(255, 255, 255, 0.45);
     --box-border: #9ca3af;
     --control-bg: rgba(17, 24, 39, 0.06);
@@ -45,9 +46,10 @@ body:has(#mode-dark:checked) {
     --footer-color: #d1d5db;
 
     --dark-overlay-opacity: 0.62;
+    --banner-bg: rgba(17, 24, 39, 0.82);
     --glass-bg: rgba(17, 24, 39, 0.78);
     --glass-border: rgba(255, 255, 255, 0.12);
-    --panel-bg: rgba(17, 24, 39, 0.95);
+    --panel-bg: rgba(17, 24, 39, 0.96);
     --box-bg: rgba(31, 41, 55, 0.55);
     --box-border: #4b5563;
     --control-bg: rgba(255, 255, 255, 0.08);
@@ -125,6 +127,11 @@ body:has(#style-sharp:checked) {
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
 body {
     font-family: 'Inter', sans-serif;
     color: var(--text-main);
@@ -180,44 +187,198 @@ body > * {
 }
 
 /* ==========================================================================
-   4. SAĞ ÜST ÖZELLEŞTİRME ARAÇ ÇUBUĞU VE PANELİ
+   4. ÜST BANNER MENÜ (Top Banner Navbar)
    ========================================================================== */
-.theme-toolbar {
-    position: fixed;
-    top: 18px;
-    right: 20px;
+.top-banner {
+    position: sticky;
+    top: 0;
     z-index: 100;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
+    width: 100%;
+    background: var(--banner-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    box-shadow: 0 4px 24px rgba(15, 23, 42, 0.06);
+    transition: background var(--transition-speed), border-color var(--transition-speed);
 }
 
-.toolbar-buttons {
+.banner-inner {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0.75rem 20px;
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Sol Marka Logosu */
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--heading-color);
+    font-weight: 700;
+    font-size: 1.2rem;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+}
+
+.brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: var(--primary-color);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(var(--primary-rgb), 0.4);
+    transition: background var(--transition-speed);
+}
+
+.brand-name span {
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+/* Orta Menü Listesi */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 50px;
+    text-decoration: none;
+    background: transparent;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.nav-link:hover {
+    background: rgba(var(--primary-rgb), 0.12);
+    color: var(--primary-color);
+}
+
+.nav-ico {
+    font-size: 0.95rem;
+}
+
+.caret {
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.nav-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 50px;
+    background: rgba(var(--primary-rgb), 0.15);
+    color: var(--primary-color);
+    font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Açılır Bilgi Kartları (Nasıl Çalışır & Formatlar) */
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-card {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    width: 310px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 0.85rem;
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
+    text-align: left;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: all 0.22s ease;
+    z-index: 120;
+}
+
+.nav-dropdown:hover .dropdown-card,
+.nav-dropdown:focus-within .dropdown-card {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown-item {
+    padding: 0.65rem 0.75rem;
+    border-radius: 10px;
+    transition: background 0.2s;
+}
+
+.dropdown-item:hover {
+    background: var(--control-bg);
+}
+
+.dropdown-item strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--primary-color);
+    margin-bottom: 0.2rem;
+}
+
+.dropdown-item p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+}
+
+/* Sağ Banner Araçları (Tema & Özelleştir) */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    flex-shrink: 0;
 }
 
 .mode-quick-switch {
     display: inline-flex;
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--control-bg);
     border: 1px solid var(--glass-border);
     border-radius: 50px;
-    padding: 4px;
-    box-shadow: var(--shadow-soft);
+    padding: 3px;
 }
 
 .quick-mode-btn {
-    width: 32px;
-    height: 32px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     transition: background var(--transition-speed), transform 0.2s;
     user-select: none;
 }
@@ -231,39 +392,56 @@ body:has(#mode-dark:checked) .quick-mode-btn.dark-opt {
 .customizer-trigger {
     display: inline-flex;
     align-items: center;
-    gap: 0.45rem;
-    padding: 0.55rem 1.1rem;
+    gap: 0.4rem;
+    padding: 0.48rem 0.95rem;
     border-radius: 50px;
-    background: var(--glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--control-bg);
     border: 1px solid var(--glass-border);
     color: var(--text-main);
-    font-size: 0.9rem;
+    font-size: 0.86rem;
     font-weight: 600;
     cursor: pointer;
-    box-shadow: var(--shadow-soft);
     transition: all var(--transition-speed);
     user-select: none;
 }
 
 .customizer-trigger:hover {
-    transform: translateY(-2px);
     border-color: var(--primary-color);
+    color: var(--primary-color);
 }
 
-/* Açılır Panel */
+.mobile-menu-btn {
+    display: none;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--control-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--text-main);
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==========================================================================
+   5. AÇILIR ÖZELLEŞTİRME PANELİ
+   ========================================================================== */
 .customizer-panel {
-    margin-top: 0.75rem;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 20px;
     width: 295px;
     background: var(--panel-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--glass-border);
     border-radius: 20px;
     padding: 1.25rem;
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
     text-align: left;
+    z-index: 130;
 
     opacity: 0;
     visibility: hidden;
@@ -325,7 +503,6 @@ body:has(#customizer-toggle:checked) .customizer-panel {
     margin-bottom: 0.5rem;
 }
 
-/* Segmented Buttons (Mod & Kart Stili) */
 .segmented-control {
     display: flex;
     background: var(--control-bg);
@@ -357,7 +534,6 @@ body:has(#style-sharp:checked) .seg-sharp {
     box-shadow: 0 2px 8px rgba(var(--primary-rgb), 0.35);
 }
 
-/* Vurgu Rengi Daireleri */
 .color-swatches {
     display: flex;
     justify-content: space-between;
@@ -393,7 +569,6 @@ body:has(#accent-cyan:checked) .swatch-cyan {
     transform: scale(1.08);
 }
 
-/* Arka Plan Teması Seçenekleri */
 .bg-options {
     display: flex;
     flex-wrap: wrap;
@@ -435,11 +610,11 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
 }
 
 /* ==========================================================================
-   5. BAŞLIK VE LOGO
+   6. HERO BAŞLIK VE LOGO
    ========================================================================== */
 .site-header {
     text-align: center;
-    padding: 4.25rem 0 2rem;
+    padding: 2.75rem 0 2rem;
 }
 
 .logo {
@@ -463,7 +638,7 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
 }
 
 /* ==========================================================================
-   6. KARTLAR VE CAM EFEKTİ (Glassmorphism)
+   7. KARTLAR VE CAM EFEKTİ (Glassmorphism)
    ========================================================================== */
 .card {
     background: var(--glass-bg);
@@ -504,7 +679,7 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
 }
 
 /* ==========================================================================
-   7. SÜRÜKLE-BIRAK ALANLARI (Görsel & Ses - İkon Animasyonu Korundu)
+   8. SÜRÜKLE-BIRAK ALANLARI (Görsel & Ses - İkon Animasyonu Korundu)
    ========================================================================== */
 .upload-box {
     border: 2px dashed var(--box-border);
@@ -566,7 +741,7 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
 }
 
 /* ==========================================================================
-   8. BUTONLAR
+   9. BUTONLAR
    ========================================================================== */
 .btn-primary,
 .btn-mic {
@@ -616,7 +791,7 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
 }
 
 /* ==========================================================================
-   9. ALT BİLGİ VE MOBİL UYUMLULUK
+   10. ALT BİLGİ VE MOBİL UYUMLULUK
    ========================================================================== */
 .site-footer {
     margin-top: auto;
@@ -627,18 +802,68 @@ body:has(#bg-midnight:checked) .bg-chip-midnight {
     transition: color var(--transition-speed);
 }
 
+@media (max-width: 920px) {
+    .mobile-menu-btn {
+        display: inline-flex;
+    }
+
+    .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        background: var(--panel-bg);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--glass-border);
+        padding: 0.75rem 20px 1rem;
+        gap: 0.35rem;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.14);
+    }
+
+    body:has(#mobile-menu-toggle:checked) .nav-menu {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        justify-content: flex-start;
+        border-radius: 12px;
+        padding: 0.65rem 0.9rem;
+    }
+
+    .dropdown-card {
+        position: static;
+        width: 100%;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        margin-top: 0.35rem;
+        display: none;
+    }
+
+    .nav-dropdown:hover .dropdown-card,
+    .nav-dropdown:focus-within .dropdown-card {
+        display: block;
+    }
+}
+
 @media (max-width: 600px) {
-    .theme-toolbar {
-        top: 12px;
-        right: 12px;
+    .trigger-text {
+        display: none;
     }
 
     .customizer-panel {
+        right: 12px;
         width: calc(100vw - 24px);
     }
 
     .site-header {
-        padding: 4.5rem 0 1.5rem;
+        padding: 2rem 0 1.5rem;
     }
 
     .logo {
