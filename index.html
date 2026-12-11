@@ -16,6 +16,100 @@
 </head>
 <body>
 
+    <!-- Tema Kontrol Inputları (CSS ile Anlık Özelleştirme) -->
+    <input type="checkbox" id="customizer-toggle" class="state-input" hidden>
+
+    <!-- Açık / Koyu Mod -->
+    <input type="radio" name="theme-mode" id="mode-light" class="state-input" checked hidden>
+    <input type="radio" name="theme-mode" id="mode-dark" class="state-input" hidden>
+
+    <!-- Vurgu Renkleri -->
+    <input type="radio" name="accent-color" id="accent-indigo" class="state-input" checked hidden>
+    <input type="radio" name="accent-color" id="accent-emerald" class="state-input" hidden>
+    <input type="radio" name="accent-color" id="accent-rose" class="state-input" hidden>
+    <input type="radio" name="accent-color" id="accent-amber" class="state-input" hidden>
+    <input type="radio" name="accent-color" id="accent-cyan" class="state-input" hidden>
+
+    <!-- Arka Plan Paletleri (Animasyon Korunur) -->
+    <input type="radio" name="bg-theme" id="bg-pastel" class="state-input" checked hidden>
+    <input type="radio" name="bg-theme" id="bg-ocean" class="state-input" hidden>
+    <input type="radio" name="bg-theme" id="bg-aurora" class="state-input" hidden>
+    <input type="radio" name="bg-theme" id="bg-sunset" class="state-input" hidden>
+    <input type="radio" name="bg-theme" id="bg-midnight" class="state-input" hidden>
+
+    <!-- Kart Stili -->
+    <input type="radio" name="card-style" id="style-glass" class="state-input" checked hidden>
+    <input type="radio" name="card-style" id="style-frosted" class="state-input" hidden>
+    <input type="radio" name="card-style" id="style-sharp" class="state-input" hidden>
+
+    <!-- Sağ Üst Özelleştirme Araç Çubuğu -->
+    <aside class="theme-toolbar" aria-label="Görünüm Özelleştirme">
+        <div class="toolbar-buttons">
+            <!-- Hızlı Açık / Koyu Mod Geçişi -->
+            <div class="mode-quick-switch" role="group" aria-label="Tema Modu">
+                <label for="mode-light" class="quick-mode-btn light-opt" title="Açık Mod">☀️</label>
+                <label for="mode-dark" class="quick-mode-btn dark-opt" title="Koyu Mod">🌙</label>
+            </div>
+
+            <!-- Özelleştirme Panelini Aç/Kapat -->
+            <label for="customizer-toggle" class="customizer-trigger">
+                <span>🎨</span>
+                <span>Özelleştir</span>
+            </label>
+        </div>
+
+        <!-- Açılır Özelleştirme Paneli -->
+        <div class="customizer-panel">
+            <div class="panel-header">
+                <h3>Görünüm Ayarları</h3>
+                <label for="customizer-toggle" class="panel-close" aria-label="Kapat">✕</label>
+            </div>
+
+            <!-- 1. Açık / Koyu Mod -->
+            <div class="control-group">
+                <span class="control-label">Tema Modu</span>
+                <div class="segmented-control">
+                    <label for="mode-light" class="seg-btn seg-light">☀️ Açık</label>
+                    <label for="mode-dark" class="seg-btn seg-dark">🌙 Koyu</label>
+                </div>
+            </div>
+
+            <!-- 2. Vurgu Rengi -->
+            <div class="control-group">
+                <span class="control-label">Vurgu Rengi</span>
+                <div class="color-swatches">
+                    <label for="accent-indigo" class="swatch swatch-indigo" title="İndigo"></label>
+                    <label for="accent-emerald" class="swatch swatch-emerald" title="Zümrüt"></label>
+                    <label for="accent-rose" class="swatch swatch-rose" title="Gül Pembe"></label>
+                    <label for="accent-amber" class="swatch swatch-amber" title="Kehribar"></label>
+                    <label for="accent-cyan" class="swatch swatch-cyan" title="Camgöbeği"></label>
+                </div>
+            </div>
+
+            <!-- 3. Arka Plan Paleti -->
+            <div class="control-group">
+                <span class="control-label">Arka Plan Teması</span>
+                <div class="bg-options">
+                    <label for="bg-pastel" class="bg-chip bg-chip-pastel">Pastel</label>
+                    <label for="bg-ocean" class="bg-chip bg-chip-ocean">Okyanus</label>
+                    <label for="bg-aurora" class="bg-chip bg-chip-aurora">Aurora</label>
+                    <label for="bg-sunset" class="bg-chip bg-chip-sunset">Gün Batımı</label>
+                    <label for="bg-midnight" class="bg-chip bg-chip-midnight">Gece</label>
+                </div>
+            </div>
+
+            <!-- 4. Kart Yüzeyi -->
+            <div class="control-group">
+                <span class="control-label">Kart Stili</span>
+                <div class="segmented-control">
+                    <label for="style-glass" class="seg-btn seg-glass">Cam</label>
+                    <label for="style-frosted" class="seg-btn seg-frosted">Buzlu</label>
+                    <label for="style-sharp" class="seg-btn seg-sharp">Keskin</label>
+                </div>
+            </div>
+        </div>
+    </aside>
+
     <!-- Üst Kısım: Logo ve Başlık -->
     <header class="site-header">
         <div class="container">
